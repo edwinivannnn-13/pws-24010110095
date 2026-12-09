@@ -6,12 +6,17 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\DistrictRequest;
 use App\Http\Resources\DistrictResource;
 use App\Models\District;
+use App\Models\City;
 
 class DistrictController extends Controller
 {
     public function index()
     {
         return DistrictResource::collection(District::orderBy('code')->paginate(10));
+    }
+        public function byCity(City $city)
+    {
+        return DistrictResource::collection($city->districts()->orderBy('code')->paginate(10));
     }
 
     public function store(DistrictRequest $request)
