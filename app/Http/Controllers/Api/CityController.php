@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\CityRequest;
 use App\Http\Resources\CityResource;
 use App\Models\City;
+use App\Models\Province;
 
 class CityController extends Controller
 {
@@ -13,7 +14,10 @@ class CityController extends Controller
     {
         return CityResource::collection(City::orderBy('code')->paginate(10));
     }
-
+        public function byProvince(Province $province)
+    {
+        return CityResource::collection($province->cities()->orderBy('code')->paginate(10));
+    }
     public function store(CityRequest $request)
     {
         $city = City::create($request->validated());

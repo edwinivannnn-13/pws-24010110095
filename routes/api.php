@@ -8,3 +8,4 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 Route::apiResource('provinces', \App\Http\Controllers\Api\ProvinceController::class);
 Route::apiResource('cities', \App\Http\Controllers\Api\CityController::class);
+Route::get('provinces/{province}/cities', [\App\Http\Controllers\Api\CityController::class, 'byProvince']);
