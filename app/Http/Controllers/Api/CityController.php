@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\CityRequest;
+use App\Http\Resources\CityResource;
+use App\Models\City;
+
+class CityController extends Controller
+{
+    public function index()
+    {
+        return CityResource::collection(City::orderBy('code')->paginate(10));
+    }
+
+    public function store(CityRequest $request)
+    {
+        $city = City::create($request->validated());
+
+        return new CityResource($city);
+    }
+
+    public function show(City $city)
+    {
+        return new CityResource($city->load('province'));
+    }
+
+    public function update(CityRequest $request, City $city)
+    {
+        $city->update($request->validated());
+
+        return new CityResource($city);
+    }
+
+    public function destroy(City $city)
+    {
+        $city->delete();
+
+        return response()->noContent();
+    }
+}
