@@ -9,3 +9,4 @@ Route::get('/user', function (Request $request) {
 Route::apiResource('provinces', \App\Http\Controllers\Api\ProvinceController::class);
 Route::apiResource('cities', \App\Http\Controllers\Api\CityController::class);
 Route::get('provinces/{province}/cities', [\App\Http\Controllers\Api\CityController::class, 'byProvince']);
+Route::apiResource('districts', \App\Http\Controllers\Api\DistrictController::class);
