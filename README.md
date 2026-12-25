@@ -44,3 +44,30 @@ Semua URL diawali `/api` dan dikirim dengan header `Accept: application/json`.
     php artisan key:generate
     php artisan migrate:fresh --seed
     php artisan serve
+
+## Tugas 3: JWT dan Hak Akses
+
+### Hak akses
+
+| Endpoint | Tanpa token | user | operator | admin |
+|---|---|---|---|---|
+| GET provinces, cities, districts | 401 | 200 | 200 | 200 |
+| POST, PUT, PATCH, DELETE provinces | 401 | 403 | 403 | boleh |
+| POST, PUT, PATCH, DELETE cities dan districts | 401 | 403 | boleh | boleh |
+| POST cities/{id}/restore dan districts/{id}/restore | 401 | 403 | 403 | boleh |
+
+### Akun uji
+
+| Email | Password | Role |
+|---|---|---|
+| admin@example.com | admin123 | admin |
+| operator@example.com | operator123 | operator |
+| user@example.com | user123 | user |
+
+### Contoh respons restore berhasil (200)
+
+(tempel hasil dari Postman)
+
+### Contoh respons restore ditolak (409)
+
+(tempel hasil dari Postman)
