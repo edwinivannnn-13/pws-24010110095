@@ -1,13 +1,38 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\CityController;
+use App\Http\Controllers\Api\DistrictController;
+use App\Http\Controllers\Api\ProvinceController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
-Route::apiResource('provinces', \App\Http\Controllers\Api\ProvinceController::class);
-Route::apiResource('cities', \App\Http\Controllers\Api\CityController::class);
-Route::get('provinces/{province}/cities', [\App\Http\Controllers\Api\CityController::class, 'byProvince']);
-Route::apiResource('districts', \App\Http\Controllers\Api\DistrictController::class);
-Route::get('cities/{city}/districts', [\App\Http\Controllers\Api\DistrictController::class, 'byCity']);
+// Autentikasi
+Route::prefix('auth')->group(function () {
+    Route::post('login', [AuthController::class, 'login'])
+        ->middleware('throttle:5,1');
+    Route::post('refresh', [AuthController::class, 'refresh']);
+
+    Route::middleware('auth:api')->group(function () {
+        Route::get('me', [AuthController::class, 'me']);
+        Route::post('logout', [AuthController::class, 'logout']);
+    });
+});
+
+// Province: wajib login
+Route::middleware('auth:api')->group(function () {
+    // Semua user yang login boleh membaca
+    Route::apiResource('provinces', ProvinceController::class)
+        ->only(['index', 'show']);
+
+    // Hanya admin yang boleh menulis
+    Route::apiResource('provinces', ProvinceController::class)
+        ->except(['index', 'show'])
+        ->middleware('can:manage-provinces');
+});
+
+// City dan District (dari Tugas 1 dan 2)
+Route::apiResource('cities', CityController::class);
+Route::get('provinces/{province}/cities', [CityController::class, 'byProvince']);
+
+Route::apiResource('districts', DistrictController::class);
+Route::get('cities/{city}/districts', [DistrictController::class, 'byCity']);
